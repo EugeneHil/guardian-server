@@ -1,8 +1,40 @@
-# guardian-server
+<p align="center">
+  <img src="docs/images/icon.png" width="120" alt="Guardian icon"/>
+</p>
+
+<h1 align="center">guardian-server</h1>
+
+<p align="center">Policy server and admin web panel of <strong>Guardian</strong> — a lightweight Endpoint DLP</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white" alt="C++17"/>
+  <img src="https://img.shields.io/badge/TLS-pinned%20SPKI-blue" alt="pinned SPKI TLS"/>
+  <img src="https://img.shields.io/badge/coverage-%E2%89%A580%25-brightgreen" alt="coverage gate"/>
+</p>
+
+---
 
 > Formerly Warden.
 
 Policy server and admin web panel of **Guardian**, a lightweight Endpoint DLP. C++17, runs on Windows (a small VPS) and macOS (development). It uses the shared rule engine from guardian-core to validate policies; it never evaluates file-access requests itself, the macOS agent does that. The server stores and publishes policy versions, collects the agents' decision events, and serves a small admin panel.
+
+## Admin panel
+
+The panel edits the policy as JSON (validated by the guardian-core rule engine at publish) and shows the decision events the agents report:
+
+<p align="center">
+  <img src="docs/images/policy-editor.png" width="520" alt="Policy editor: draft JSON with validation errors"/>
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/images/events-panel.png" width="420" alt="Events: Safari blocked from opening an .env file"/>
+</p>
+
+The full 10-minute walkthrough (RU voiceover, EN subtitles):
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=7OBHxwS6VsM">
+    <img src="https://img.youtube.com/vi/7OBHxwS6VsM/maxresdefault.jpg" width="560" alt="Guardian walkthrough video"/>
+  </a>
+</p>
 
 Design: [guardian-macos/docs/superpowers/specs/2026-10-20-guardian-design.md](https://github.com/EugeneHil/guardian-macos/blob/develop/docs/superpowers/specs/2026-10-20-guardian-design.md) (section 4.5 server, section 6 secrets, section 8 deployment).
 Wire contract (source of truth for the agent): [docs/api.md](docs/api.md).
