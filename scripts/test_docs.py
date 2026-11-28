@@ -70,8 +70,13 @@ class ReadmeTest(unittest.TestCase):
 
     def test_names_are_guardian(self):
         readme = read("README.md")
-        self.assertTrue(readme.startswith("# guardian-server\n"))
-        self.assertEqual("> Formerly " + "War" + "den.", readme.splitlines()[2])
+        # Plain H1 or the centered header block (h1 inside a <p align="center">).
+        self.assertTrue(
+            re.match(r"^# guardian-server\n", readme)
+            or re.search(r"(?m)^<h1[^>]*>\s*guardian-server\s*</h1>$", readme),
+            "README must identify the project as guardian-server",
+        )
+        self.assertIn("> Formerly " + "War" + "den.", readme)
         self.assertIn("GUARDIAN_DATA_DIR", readme)
         self.assertIn("external/guardian-core", readme)
 
